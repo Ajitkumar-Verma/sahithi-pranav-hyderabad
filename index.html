@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162a21">
+<title>Velvet Palace · Rohan &amp; Kritika</title>
+<link rel="stylesheet" href="styles.css">
+<script src="invitation.js" defer></script>
+</head>
+<body>
+<div class="garden-frame" aria-hidden="true">
+  <span class="garden-floral garden-floral-left"></span>
+  <span class="garden-floral garden-floral-right"></span>
+</div>
+<section class="cover" id="cover" aria-label="Open the wedding invitation" hidden>
+  <div class="cover-stage" aria-hidden="true"></div>
+  <button class="cover-button" type="button">
+    <span class="cover-symbol" aria-hidden="true">❖</span>
+    <span class="cover-initials" aria-hidden="true">R &amp; K</span>
+    <span>Tap to open</span>
+  </button>
+</section>
+<div class="invitation" id="invitation-book">
+<main>
+<section class="hero" aria-labelledby="couple">
+<div class="hero-content">
+<p class="eyebrow">Together with their families</p>
+<h1 id="couple" tabindex="-1"><span>Rohan</span> <i>&amp;</i> <span>Kritika</span></h1>
+<div class="ornament" aria-hidden="true">❖</div>
+<p class="hero-date">Raipur, India</p>
+<p class="invitation-quote"><q>Every road that brought us here was worth taking.</q></p>
+<p class="scroll-cue" aria-hidden="true">Scroll to discover <span>↓</span></p>
+</div>
+</section>
+<section class="paper centered panel" id="invitation" data-reveal>
+<p class="eyebrow">The invitation</p>
+<h2>Join us as we say <i>“I do”</i></h2>
+<p class="intro">With the blessings of their elders, the Prasad and Sharma families invite you to celebrate the wedding of their children.</p>
+<div class="family-grid">
+  <div class="family-card">
+    <p class="eyebrow">The Prasad family</p>
+    <h3>Rohan</h3>
+    <p class="family-label">Elder son of</p>
+    <p>Late Shri Rameshwar Prasad<br>and Smt. Shanti Devi</p>
+  </div>
+  <div class="family-card">
+    <p class="eyebrow">The Sharma family</p>
+    <h3>Kritika</h3>
+    <p class="family-label">Daughter of</p>
+    <p>Shri Alok Sharma<br>and Smt. Sunita Sharma</p>
+  </div>
+</div>
+<details class="family-relatives">
+  <summary>With love from our relatives</summary>
+  <dl>
+    <dt>Grandparents</dt><dd>Late Shri Ramprasad and Smt. Kaushalya Devi</dd>
+    <dt>Uncles and aunts</dt><dd>Shri Vijay Prasad and Smt. Rekha Prasad<br>Shri Rajesh Prasad and Smt. Anita Prasad</dd>
+    <dt>Brothers and sisters</dt><dd>Aman, Priya and Sneha</dd>
+  </dl>
+</details>
+<p class="invitation-quote"><q>Two families, one table, and room for everyone we love.</q></p>
+
+</section>
+<section class="date centered panel" id="date" data-reveal>
+<p class="eyebrow">Save the date</p>
+<h2>A day to <i>remember</i></h2>
+<p class="invitation-quote"><q>Some days find their way into every story we tell.</q></p>
+<div class="scratch-card">
+  <div class="scratch-heart">
+    <time id="wedding-date" datetime="2026-12-04">Friday<br><strong>4 December</strong><br>2026</time>
+    <canvas id="scratch-layer" width="600" height="540" aria-hidden="true" hidden></canvas>
+    <span id="scratch-hint" aria-hidden="true" hidden>Scratch here</span>
+  </div>
+  <button id="reveal-date" type="button" aria-controls="wedding-date" hidden>Reveal date without scratching</button>
+  <p id="scratch-status" class="sr-only" role="status"></p>
+  <p id="date-cheer" hidden>Let the celebrations begin!</p>
+</div>
+<div id="countdown" class="countdown" role="group" aria-label="Countdown to the wedding ceremony" hidden>
+<div><b data-unit="days">00</b><span>Days</span></div>
+<div><b data-unit="hours">00</b><span>Hours</span></div>
+<div><b data-unit="minutes">00</b><span>Minutes</span></div>
+<div><b data-unit="seconds">00</b><span>Seconds</span></div>
+</div>
+<p id="countdown-ended" hidden>Celebrating Rohan &amp; Kritika</p>
+</section>
+<section class="paper events panel" id="events" data-reveal>
+<div class="centered"><p class="eyebrow">Raipur, Chhattisgarh</p><h2>The <i>celebrations</i></h2><p class="invitation-quote"><q>Come for the blessings, stay for the dancing.</q></p></div>
+<div class="event-list">
+<article data-reveal><p class="event-date"><time datetime="2026-12-02">02 <span>December</span></time></p><div><h3>Haldi &amp; Sangeet</h3><p>Haldi at 4:00 PM · Sangeet at 7:00 PM</p><p class="venue">Sayaji Hotel, GE Road</p></div><a class="text-link" aria-label="Directions to Sayaji Hotel" href="https://www.google.com/maps/search/?api=1&amp;query=Sayaji%20Hotel%2C%20GE%20Road%2C%20Raipur%2C%20Chhattisgarh%20492006">Directions ↗</a>
+<iframe class="venue-map" title="Map of Sayaji Hotel" loading="lazy" src="https://maps.google.com/maps?q=Sayaji%20Hotel%2C%20GE%20Road%2C%20Raipur%2C%20Chhattisgarh%20492006&amp;z=15&amp;output=embed"></iframe>
+</article>
+<article data-reveal><p class="event-date"><time datetime="2026-12-04">04 <span>December</span></time></p><div><h3>Wedding Ceremony</h3><p>Jaimala &amp; Pheras from 7:30 PM</p><p class="venue">The Celebrations, VIP Road</p></div><a class="text-link" aria-label="Directions to The Celebrations" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Celebrations%2C%20VIP%20Road%2C%20Near%20Airport%2C%20Raipur%2C%20Chhattisgarh%20492015">Directions ↗</a>
+<iframe class="venue-map" title="Map of The Celebrations" loading="lazy" src="https://maps.google.com/maps?q=The%20Celebrations%2C%20VIP%20Road%2C%20Near%20Airport%2C%20Raipur%2C%20Chhattisgarh%20492015&amp;z=15&amp;output=embed"></iframe>
+</article>
+<article data-reveal><p class="event-date"><time datetime="2026-12-05">05 <span>December</span></time></p><div><h3>Reception</h3><p>From 7:00 PM</p><p class="venue">Hotel Babylon International, VIP Road</p></div><a class="text-link" aria-label="Directions to Hotel Babylon International" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Babylon%20International%2C%20VIP%20Road%2C%20Raipur%2C%20Chhattisgarh%20492001">Directions ↗</a>
+<iframe class="venue-map" title="Map of Hotel Babylon International" loading="lazy" src="https://maps.google.com/maps?q=Hotel%20Babylon%20International%2C%20VIP%20Road%2C%20Raipur%2C%20Chhattisgarh%20492001&amp;z=15&amp;output=embed"></iframe>
+</article>
+</div>
+</section>
+</main>
+<footer class="centered panel" data-reveal><div class="ornament" aria-hidden="true">❖</div><h2>See you in <i>Raipur</i></h2><p class="invitation-quote"><q>The sweetest part will be sharing it with you.</q></p><p>With love, Rohan &amp; Kritika and their families</p></footer>
+</div>
+</body>
+</html>
