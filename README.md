@@ -1,7 +1,12 @@
-# Velvet Palace
+# Sahithi & Pranav, Hyderabad
 
-Burgundy velvet, antique gold, and a candlelit courtyard. The cover turns in 3D like the page of a bound invitation.
+A sample wedding invitation website. Pull the cord to part the velvet curtains and light the candles.
 
-Open `index.html` in a modern browser. This project includes its own HTML, CSS, JavaScript, and artwork. Google Maps needs an internet connection.
+Live: https://ajitkumar-verma.github.io/sahithi-pranav-hyderabad/
 
-The sample invitation includes the Rohan and Kritika family details, scratch-to-reveal date, countdown, petal celebration, and three venue cards. To reuse it, update the invitation text and the map URLs in `index.html`. Update the ceremony timestamp and date announcement in `invitation.js`. Adjust the palette and animation in `styles.css`.
+To use it for another couple, change the names, dates, places and song in `config.js`. It is plain HTML, CSS and JavaScript with nothing to build. Open it through a web server or the live link to see the moving picture; opened straight from a folder it shows the same picture without movement.
+
+- `scene.js` and `script.js` bring the painting in `assets/scene.webp` to life.
+- `music.js` plays an original song in the browser. Put your own file in `music` in `config.js` to use that instead.
+
+The couple, families and venues are made up.
