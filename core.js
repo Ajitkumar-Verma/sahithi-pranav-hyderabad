@@ -85,7 +85,7 @@ function setupPage() {
   $$('.rise').forEach(e => onSee(e, null, Math.min(.35, innerHeight * .3 / e.offsetHeight)));
   const units = $$('[data-unit]'), left = () => { let s = Math.max(0, Math.floor((dt(main.start) - Date.now()) / 1000)); const v = { days: s / 86400, hours: s / 3600 % 24, minutes: s / 60 % 60, seconds: s % 60 }; units.forEach(u => { const n = String(Math.floor(v[u.dataset.unit])).padStart(2, '0'); if (u.textContent !== n) { u.textContent = n; if (!calm) u.animate([{ transform: 'translateY(-.25em)', opacity: .3 }, { transform: 'none', opacity: 1 }], 350) } }) }; left(); setInterval(left, 1000);
 }
-const eventTime = e => `${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })}, ${fmt(e.start, { hour: 'numeric', minute: '2-digit', hour12: true })}`;
+const eventTime = e => `${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })}, ${fmt(e.start, { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '\u00a0')}`;
 /* leaves the opening and hands over to the page */
 function unlock() {
   if (!document.body.classList.contains('locked')) return; document.body.classList.remove('locked'); $('#open').inert = true; $$('header, main, footer').forEach(e => { e.inert = false });

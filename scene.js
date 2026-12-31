@@ -3,7 +3,7 @@
 const Scene = (() => {
   const HEAD = `#version 300 es
 precision highp float; uniform sampler2D I; uniform sampler2D D; uniform vec2 R, C, P; uniform float A, Z, T, L, O; uniform vec4 K; uniform vec3 F[36]; uniform int N; out vec4 o;
-float h1(float n){ return fract(sin(n*91.17)*47453.5); } float h2(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
+float h1(float n){ return fract(sin(n*91.17)*47453.5); } float h2(vec2 p){ uvec2 q=uvec2(ivec2(floor(p)))*uvec2(1597334673U,3812015801U); uint n=(q.x^q.y)*1597334673U; n^=n>>15; return float((n*2246822519U)>>8)/16777216.; }
 float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
 float fbm(vec2 p){ return noise(p)*.55+noise(p*2.1+7.)*.28+noise(p*4.3+3.)*.17; }
 float lum(vec3 c){ return dot(c,vec3(.3,.59,.11)); }
@@ -22,7 +22,7 @@ float comet(vec2 u, float every){ float k=floor(T/every),t=fract(T/every)*every;
 void main(){ vec2 s=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R; float ra=R.x/R.y; vec2 v=vec2(min(1.,ra/A),min(1.,A/ra))/Z; vec2 u=C+(s-.5)*v, m=u;
  for(int i=0;i<2;i++) m=u+P*(depth(m)-.35)*.03;
  vec3 c=paint(m); c=over(c,s,m,ra);
- float vg=length((s-.5)*vec2(.9,1.)); c*=1.-.35*smoothstep(.35,.85,vg)*VIGNETTE; c+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.018; o=vec4(c,1); }`
+ float vg=length((s-.5)*vec2(.9,1.)); c*=1.-.35*smoothstep(.35,.85,vg)*VIGNETTE; c+=(h2(gl_FragCoord.xy+floor(fract(T)*91.))-.5)*.018; o=vec4(c,1); }`
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   return { async start({ canvas, look, focus, path = [], lights = [], zoom = 1.08, vignette = 1, mask, onReady }) {
     const img = new Image(); img.src = 'assets/scene.webp'; await img.decode()
